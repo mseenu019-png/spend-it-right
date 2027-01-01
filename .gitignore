@@ -1,0 +1,18 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Large local model weights (>100 MB, rejected by GitHub)
+*.gguf
+*.bin
+*.safetensors
+
+# Local IDE / agent scratch directories
+.antigravity/
+.aistudio/
+.vscode/

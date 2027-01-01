@@ -1,0 +1,7 @@
+{
+  "ollamaBaseUrl": "http://localhost:11434",
+  "ollamaModel": "spend-it-right-fast:latest",
+  "ragSimilarityThreshold": 0.24,
+  "ragTopK": 4,
+  "requestTimeoutMs": 90000
+}

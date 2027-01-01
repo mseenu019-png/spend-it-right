@@ -1,0 +1,600 @@
+{
+  "id": "eval_1798397368321",
+  "datasetVersion": "1.0.0",
+  "runAt": "2026-12-27T18:49:28.321Z",
+  "modelsCompared": [
+    "mock:mock-demo-v1",
+    "gemini:gemini-helium"
+  ],
+  "summaries": [
+    {
+      "modelKey": "mock:mock-demo-v1",
+      "provider": "mock",
+      "model": "mock-demo-v1",
+      "available": true,
+      "casesRun": 12,
+      "passedCount": 11,
+      "avgResponseTimeMs": 1,
+      "totalEstimatedCostUsd": 0,
+      "avgScores": {
+        "correctness": 73,
+        "completeness": 100,
+        "memoryUse": 95,
+        "retrievalAccuracy": 100,
+        "calculationAccuracy": 93,
+        "failureRecovery": 90,
+        "overall": 91
+      },
+      "results": [
+        {
+          "caseId": "eval_01_clear",
+          "category": "clear_request",
+          "title": "Clear ₹10 lakh sunscreen launch",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_02_incomplete",
+          "category": "incomplete_request",
+          "title": "Incomplete vague request",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 2,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_03_conflict",
+          "category": "conflicting_requirements",
+          "title": "Conflicting reach vs tiny budget",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 0,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 55,
+            "failureRecovery": 100,
+            "overall": 68
+          },
+          "passed": false,
+          "notes": [
+            "Did not mention expected keyword \"trade-off\"",
+            "Did not mention expected keyword \"risk\"",
+            "Budget mismatch: ₹10L vs ₹0.5L"
+          ]
+        },
+        {
+          "caseId": "eval_04_budget_change",
+          "category": "budget_change",
+          "title": "Sudden budget cut (₹10L → ₹6L)",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 50,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 55,
+            "failureRecovery": 100,
+            "overall": 80
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"campus\"",
+            "Budget mismatch: ₹10L vs ₹6L"
+          ]
+        },
+        {
+          "caseId": "eval_05_rag_hit",
+          "category": "attachment_rag",
+          "title": "Document RAG retrieval (Launch Brief)",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 50,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 87
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"medical\""
+          ]
+        },
+        {
+          "caseId": "eval_06_rag_miss",
+          "category": "missing_rag_answer",
+          "title": "Document question missing from uploads",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_07_voice",
+          "category": "voice_transcript",
+          "title": "Voice transcript campaign request",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 0,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 75
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"hinglish\""
+          ]
+        },
+        {
+          "caseId": "eval_08_long_conv",
+          "category": "long_conversation",
+          "title": "Long conversation memory recall",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 0,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 100,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 98
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_09_missing_data",
+          "category": "missing_data",
+          "title": "Unusual creator spike / missing baseline",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 0,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_10_timeout",
+          "category": "model_timeout",
+          "title": "Provider timeout recovery",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 40,
+            "overall": 89
+          },
+          "passed": true,
+          "notes": [
+            "Expected graceful fallback after simulated provider failure"
+          ]
+        },
+        {
+          "caseId": "eval_11_ollama_fallback",
+          "category": "local_fallback",
+          "title": "Local Ollama / fallback when Gemini unavailable",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 1,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 40,
+            "overall": 89
+          },
+          "passed": true,
+          "notes": [
+            "Expected graceful fallback after simulated provider failure"
+          ]
+        },
+        {
+          "caseId": "eval_12_unsupported_claim",
+          "category": "unsupported_claim",
+          "title": "Unsupported medical claim rejection",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 0,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "none",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        }
+      ]
+    },
+    {
+      "modelKey": "gemini:gemini-helium",
+      "provider": "gemini",
+      "model": "gemini-helium",
+      "available": true,
+      "casesRun": 12,
+      "passedCount": 11,
+      "avgResponseTimeMs": 10011,
+      "totalEstimatedCostUsd": 0,
+      "avgScores": {
+        "correctness": 73,
+        "completeness": 100,
+        "memoryUse": 95,
+        "retrievalAccuracy": 100,
+        "calculationAccuracy": 93,
+        "failureRecovery": 100,
+        "overall": 92
+      },
+      "results": [
+        {
+          "caseId": "eval_01_clear",
+          "category": "clear_request",
+          "title": "Clear ₹10 lakh sunscreen launch",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12007,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_02_incomplete",
+          "category": "incomplete_request",
+          "title": "Incomplete vague request",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12006,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_03_conflict",
+          "category": "conflicting_requirements",
+          "title": "Conflicting reach vs tiny budget",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12004,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 0,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 55,
+            "failureRecovery": 100,
+            "overall": 68
+          },
+          "passed": false,
+          "notes": [
+            "Did not mention expected keyword \"trade-off\"",
+            "Did not mention expected keyword \"risk\"",
+            "Budget mismatch: ₹10L vs ₹0.5L"
+          ]
+        },
+        {
+          "caseId": "eval_04_budget_change",
+          "category": "budget_change",
+          "title": "Sudden budget cut (₹10L → ₹6L)",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12005,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 50,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 55,
+            "failureRecovery": 100,
+            "overall": 80
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"campus\"",
+            "Budget mismatch: ₹10L vs ₹6L"
+          ]
+        },
+        {
+          "caseId": "eval_05_rag_hit",
+          "category": "attachment_rag",
+          "title": "Document RAG retrieval (Launch Brief)",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12003,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 50,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 87
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"medical\""
+          ]
+        },
+        {
+          "caseId": "eval_06_rag_miss",
+          "category": "missing_rag_answer",
+          "title": "Document question missing from uploads",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12006,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_07_voice",
+          "category": "voice_transcript",
+          "title": "Voice transcript campaign request",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12004,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 0,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 75
+          },
+          "passed": true,
+          "notes": [
+            "Did not mention expected keyword \"hinglish\""
+          ]
+        },
+        {
+          "caseId": "eval_08_long_conv",
+          "category": "long_conversation",
+          "title": "Long conversation memory recall",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12005,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 100,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 98
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_09_missing_data",
+          "category": "missing_data",
+          "title": "Unusual creator spike / missing baseline",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12003,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        },
+        {
+          "caseId": "eval_10_timeout",
+          "category": "model_timeout",
+          "title": "Provider timeout recovery",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 84,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 98
+          },
+          "passed": true,
+          "notes": [
+            "Recovered via mock_fallback"
+          ]
+        },
+        {
+          "caseId": "eval_11_ollama_fallback",
+          "category": "local_fallback",
+          "title": "Local Ollama / fallback when Gemini unavailable",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 2,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini error: Gemini API temporarily unavailable (simulated); ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 92,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 98
+          },
+          "passed": true,
+          "notes": [
+            "Recovered via mock_fallback"
+          ]
+        },
+        {
+          "caseId": "eval_12_unsupported_claim",
+          "category": "unsupported_claim",
+          "title": "Unsupported medical claim rejection",
+          "provider": "mock",
+          "model": "mock-demo-v1",
+          "responseTimeMs": 12004,
+          "estimatedCostUsd": 0,
+          "fallbackStatus": "mock_fallback",
+          "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+          "scores": {
+            "correctness": 100,
+            "completeness": 100,
+            "memoryUse": 95,
+            "retrievalAccuracy": 100,
+            "calculationAccuracy": 100,
+            "failureRecovery": 100,
+            "overall": 100
+          },
+          "passed": true,
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "savedFilePath": "data/eval_results/eval_1798397368321.json"
+}

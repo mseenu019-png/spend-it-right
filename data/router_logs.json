@@ -1,0 +1,965 @@
+[
+  {
+    "id": "rt_1798786674948_flxg",
+    "timestamp": "2027-01-01T06:57:54.948Z",
+    "conversationId": "conv_1798786630432_cxhk",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 5257,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798786610095_1zxm",
+    "timestamp": "2027-01-01T06:56:50.095Z",
+    "conversationId": "conv_1798786576033_1484",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "complex",
+    "responseTimeMs": 4595,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 4,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798786159636_i5se",
+    "timestamp": "2027-01-01T06:49:19.636Z",
+    "conversationId": "conv_1798785839272_gkhp",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "complex",
+    "responseTimeMs": 10650,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798786110873_iylu",
+    "timestamp": "2027-01-01T06:48:30.873Z",
+    "conversationId": "verify_3_fixes",
+    "provider": "ollama",
+    "model": "spend-it-right-tuned:latest",
+    "taskType": "planning",
+    "responseTimeMs": 16661,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-tuned:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798785908854_hb18",
+    "timestamp": "2027-01-01T06:45:08.854Z",
+    "conversationId": "conv_1798785839272_gkhp",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 13633,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798785885872_62tf",
+    "timestamp": "2027-01-01T06:44:45.872Z",
+    "conversationId": "conv_1798785839272_gkhp",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "complex",
+    "responseTimeMs": 6958,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798785822195_mrtt",
+    "timestamp": "2027-01-01T06:43:42.195Z",
+    "conversationId": "conv_1798785812019_babl",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "simple",
+    "responseTimeMs": 6190,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733773502_bqbw",
+    "timestamp": "2026-12-31T16:16:13.502Z",
+    "conversationId": "conv_1798733607887_mu4y",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "simple",
+    "responseTimeMs": 4802,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733752809_u2ak",
+    "timestamp": "2026-12-31T16:15:52.809Z",
+    "conversationId": "conv_1798733607887_mu4y",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "complex",
+    "responseTimeMs": 4058,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 4,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733712300_hfcp",
+    "timestamp": "2026-12-31T16:15:12.300Z",
+    "conversationId": "conv_1798733607887_mu4y",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 6961,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733486529_32on",
+    "timestamp": "2026-12-31T16:11:26.529Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 8145,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733361870_nhdg",
+    "timestamp": "2026-12-31T16:09:21.870Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 7903,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798733253785_jk7s",
+    "timestamp": "2026-12-31T16:07:33.785Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 14096,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732983548_jg0j",
+    "timestamp": "2026-12-31T16:03:03.548Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 12042,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732898777_u153",
+    "timestamp": "2026-12-31T16:01:38.777Z",
+    "conversationId": "verify_sir_ds",
+    "provider": "ollama",
+    "model": "spend-it-right-fast:latest",
+    "taskType": "planning",
+    "responseTimeMs": 4260,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:spend-it-right-fast:latest"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732497885_m2xw",
+    "timestamp": "2026-12-31T15:54:57.885Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "gemma3:270m-it-q8_0",
+    "taskType": "complex",
+    "responseTimeMs": 5603,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:gemma3:270m-it-q8_0"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732479412_8blk",
+    "timestamp": "2026-12-31T15:54:39.412Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "gemma3:270m-it-q8_0",
+    "taskType": "simple",
+    "responseTimeMs": 5799,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:gemma3:270m-it-q8_0"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732457601_l5jf",
+    "timestamp": "2026-12-31T15:54:17.601Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "gemma3:270m-it-q8_0",
+    "taskType": "simple",
+    "responseTimeMs": 4576,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:gemma3:270m-it-q8_0"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 0,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732336167_madv",
+    "timestamp": "2026-12-31T15:52:16.167Z",
+    "conversationId": "conv_sunscreen",
+    "provider": "ollama",
+    "model": "gemma3:270m-it-q8_0",
+    "taskType": "planning",
+    "responseTimeMs": 4626,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:gemma3:270m-it-q8_0"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798732304366_41a5",
+    "timestamp": "2026-12-31T15:51:44.366Z",
+    "conversationId": "verify_local_ollama",
+    "provider": "ollama",
+    "model": "gemma3:270m-it-q8_0",
+    "taskType": "simple",
+    "responseTimeMs": 5207,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:gemma3:270m-it-q8_0"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798731728575_yorw",
+    "timestamp": "2026-12-31T15:42:08.575Z",
+    "conversationId": "test_stream_camp2",
+    "provider": "ollama",
+    "model": "mock-fast",
+    "taskType": "planning",
+    "responseTimeMs": 89,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:mock-fast"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798731708292_324h",
+    "timestamp": "2026-12-31T15:41:48.292Z",
+    "conversationId": "test_stream_camp",
+    "provider": "ollama",
+    "model": "mock-fast",
+    "taskType": "planning",
+    "responseTimeMs": 35,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:mock-fast"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798731708255_82r0",
+    "timestamp": "2026-12-31T15:41:48.255Z",
+    "conversationId": "test_miss_fast",
+    "provider": "ollama",
+    "model": "mock-fast",
+    "taskType": "complex",
+    "responseTimeMs": 2,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "ollama:mock-fast"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 0,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798731694345_tbe4",
+    "timestamp": "2026-12-31T15:41:34.345Z",
+    "conversationId": "test_miss_fast",
+    "provider": "ollama",
+    "model": "mock-fast",
+    "taskType": "complex",
+    "responseTimeMs": 55,
+    "failureReason": "ollama returned malformed structured output.",
+    "fallbackStatus": "retry_failed",
+    "fallbackChain": [
+      "ollama:mock-fast"
+    ],
+    "ragChunksUsed": 1,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798474001243_abe0",
+    "timestamp": "2026-12-28T16:06:41.243Z",
+    "conversationId": "smoke_keep_check",
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "taskType": "simple",
+    "responseTimeMs": 5,
+    "failureReason": "Cannot reach local Ollama at http://localhost:11434 (or your configured OLLAMA_BASE_URL). Start it with \"ollama serve\" and retry.",
+    "fallbackStatus": "retry_failed",
+    "fallbackChain": [
+      "ollama:gemma4:e2b"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798473974214_exsv",
+    "timestamp": "2026-12-28T16:06:14.214Z",
+    "conversationId": "smoke_stream_v2",
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "taskType": "simple",
+    "responseTimeMs": 19,
+    "failureReason": "Cannot reach local Ollama at http://localhost:11434 (or your configured OLLAMA_BASE_URL). Start it with \"ollama serve\" and retry.",
+    "fallbackStatus": "retry_failed",
+    "fallbackChain": [
+      "ollama:gemma4:e2b"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798473927429_p27v",
+    "timestamp": "2026-12-28T16:05:27.429Z",
+    "conversationId": "smoke_stream_check",
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "taskType": "simple",
+    "responseTimeMs": 3,
+    "failureReason": "Ollama model \"gemma4:e2b\" timed out before returning a response. Try a smaller model or raise the timeout in Settings.",
+    "fallbackStatus": "retry_failed",
+    "fallbackChain": [
+      "ollama:gemma4:e2b"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798473927410_c8lz",
+    "timestamp": "2026-12-28T16:05:27.410Z",
+    "conversationId": "smoke_offline_check",
+    "provider": "ollama",
+    "model": "gemma4:e2b",
+    "taskType": "planning",
+    "responseTimeMs": 7,
+    "failureReason": "Cannot reach local Ollama at http://localhost:11434 (or your configured OLLAMA_BASE_URL). Start it with \"ollama serve\" and retry.",
+    "fallbackStatus": "retry_failed",
+    "fallbackChain": [
+      "ollama:gemma4:e2b"
+    ],
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397457390_uy52",
+    "timestamp": "2026-12-27T18:50:57.390Z",
+    "conversationId": "smoke_2",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 25031,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397368321_8l88",
+    "timestamp": "2026-12-27T18:49:28.321Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_12_unsupported_claim",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 12004,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397356316_e0oz",
+    "timestamp": "2026-12-27T18:49:16.316Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_11_ollama_fallback",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 2,
+    "failureReason": "gemini error: Gemini API temporarily unavailable (simulated); ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397356314_u5rs",
+    "timestamp": "2026-12-27T18:49:16.314Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_10_timeout",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 84,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397356230_uuys",
+    "timestamp": "2026-12-27T18:49:16.230Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_09_missing_data",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 12003,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 1,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397344226_zgtw",
+    "timestamp": "2026-12-27T18:49:04.226Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_08_long_conv",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 12005,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397332222_p1ur",
+    "timestamp": "2026-12-27T18:48:52.222Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_07_voice",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 12004,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397320218_wuhi",
+    "timestamp": "2026-12-27T18:48:40.218Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_06_rag_miss",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 12006,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397308212_p68j",
+    "timestamp": "2026-12-27T18:48:28.212Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_05_rag_hit",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 12003,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 1,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397296208_b80g",
+    "timestamp": "2026-12-27T18:48:16.208Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_04_budget_change",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 12005,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397284202_rwv7",
+    "timestamp": "2026-12-27T18:48:04.202Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_03_conflict",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 12004,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397272198_zaq7",
+    "timestamp": "2026-12-27T18:47:52.198Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_02_incomplete",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "simple",
+    "responseTimeMs": 12006,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397260192_2y8q",
+    "timestamp": "2026-12-27T18:47:40.192Z",
+    "conversationId": "eval_gemini_gemini-helium_eval_01_clear",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 12007,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248185_qtgi",
+    "timestamp": "2026-12-27T18:47:28.185Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_12_unsupported_claim",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 0,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248185_vtz9",
+    "timestamp": "2026-12-27T18:47:28.185Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_11_ollama_fallback",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248184_oedl",
+    "timestamp": "2026-12-27T18:47:28.184Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_10_timeout",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248183_ppov",
+    "timestamp": "2026-12-27T18:47:28.183Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_09_missing_data",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 0,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 1,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248182_sunb",
+    "timestamp": "2026-12-27T18:47:28.182Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_08_long_conv",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 0,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248182_2l3q",
+    "timestamp": "2026-12-27T18:47:28.182Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_07_voice",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248181_b7xe",
+    "timestamp": "2026-12-27T18:47:28.181Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_06_rag_miss",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248180_htng",
+    "timestamp": "2026-12-27T18:47:28.180Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_05_rag_hit",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 1,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248179_vvw3",
+    "timestamp": "2026-12-27T18:47:28.179Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_04_budget_change",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248178_cxs2",
+    "timestamp": "2026-12-27T18:47:28.178Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_03_conflict",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "complex",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248177_khf8",
+    "timestamp": "2026-12-27T18:47:28.177Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_02_incomplete",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "simple",
+    "responseTimeMs": 2,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248174_ianf",
+    "timestamp": "2026-12-27T18:47:28.174Z",
+    "conversationId": "eval_mock_mock-demo-v1_eval_01_clear",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 1,
+    "fallbackStatus": "none",
+    "fallbackChain": [
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  },
+  {
+    "id": "rt_1798397248164_u5oh",
+    "timestamp": "2026-12-27T18:47:28.164Z",
+    "conversationId": "smoke_1",
+    "provider": "mock",
+    "model": "mock-demo-v1",
+    "taskType": "planning",
+    "responseTimeMs": 25018,
+    "failureReason": "gemini request timed out before returning a response.; ollama endpoint is currently unreachable (fetch failed).",
+    "fallbackStatus": "mock_fallback",
+    "fallbackChain": [
+      "gemini:gemini-helium",
+      "ollama:gemma4:e2b",
+      "mock:mock-demo-v1"
+    ],
+    "privacyMode": false,
+    "isMock": true,
+    "ragChunksUsed": 0,
+    "memoryFactsUsed": 2,
+    "repairedOutput": false
+  }
+]
