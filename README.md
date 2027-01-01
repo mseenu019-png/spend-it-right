@@ -1,3 +1,13 @@
+---
+title: Spend It Right
+emoji: "✨"
+colorFrom: purple
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Spend It Right — Local AI Creator Campaign Decision Engine
 
 **Spend It Right** is a privacy-first, local-LLM campaign planning workspace powered by **Ollama**. Unlike generic chatbots, every campaign prompt produces a structured **SIR Decision Signature**:
