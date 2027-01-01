@@ -716,6 +716,52 @@ export class ModelRouter {
           memoryFactsUsed: 0,
         });
       } catch (err) {
+        const fallback = !input.simulateOffline
+          ? await this.callGeminiFallback(
+              'You are Spend It Right, a calm creator-campaign planning assistant. Answer clearly in 2 short sentences max.',
+              input.prompt,
+              [],
+              input.signal
+            ).catch(() => null)
+          : null;
+        if (fallback) {
+          if (input.onStreamChunk) {
+            input.onStreamChunk({ delta: fallback.text, fullText: fallback.text });
+          }
+          const structured: StructuredCampaignResponse = {
+            understanding: '',
+            facts: [],
+            assumptions: [],
+            analysis: '',
+            recommendation: fallback.text.trim(),
+            alternatives: [],
+            risks: [],
+            confidence: { level: 'High', reason: 'Conversational greeting via cloud fallback.' },
+            sources: [],
+            suggestedFollowUps: [
+              'Plan a ₹10 lakh sunscreen launch',
+              'Plan a ₹4 lakh Reels launch',
+              'Cut my ₹8 lakh budget by 30%',
+            ],
+          };
+          fallbackChain.push(fallback.model);
+          return this.finalizeSuccess(input.conversationId, structured, {
+            valid: true,
+            issues: [],
+            repaired: false,
+            repairAttempts: 0,
+            recalculatedBudget: false,
+            rejectedClaims: [],
+            normalized: structured,
+          }, {
+            model: fallback.model,
+            taskType: 'simple',
+            startedAt,
+            fallbackChain,
+            rag: null,
+            memoryFactsUsed: 0,
+          });
+        }
         const classified = classifyUpstreamError(err, 'ollama', model);
         this.recordFailure(input.conversationId, model, 'simple', startedAt, fallbackChain, classified.message);
         throw classified;
