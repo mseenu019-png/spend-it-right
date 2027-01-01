@@ -438,6 +438,65 @@ export class ModelRouter {
     };
   }
 
+  /**
+   * Automatic cloud fallback used ONLY when local Ollama is unreachable
+   * (e.g. 24/7 cloud deployment on Render.com) and GEMINI_API_KEY is configured.
+   */
+  private async callGeminiFallback(
+    systemInstruction: string,
+    prompt: string,
+    history: ProviderMessage[],
+    signal?: AbortSignal
+  ): Promise<{ text: string; model: string } | null> {
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    if (!apiKey) return null;
+
+    const candidates = [
+      process.env.GEMINI_MODEL?.trim(),
+      'gemini-flash-latest',
+      'gemini-3-flash-preview',
+      'gemini-2.5-flash',
+    ].filter((m): m is string => Boolean(m));
+
+    const contents = [
+      ...history.slice(-6).map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }],
+      })),
+      { role: 'user', parts: [{ text: prompt }] },
+    ];
+
+    for (const geminiModel of candidates) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemInstruction }] },
+              contents,
+              generationConfig: { temperature: 0.3, maxOutputTokens: 500 },
+            }),
+          }
+        );
+        if (!res.ok) {
+          console.warn(`[Gemini fallback] ${geminiModel} returned HTTP ${res.status}`);
+          continue;
+        }
+        const data = (await res.json()) as {
+          candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+        };
+        const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim();
+        if (text) return { text, model: `gemini-fallback:${geminiModel}` };
+      } catch (e) {
+        console.warn(`[Gemini fallback] ${geminiModel} error:`, e instanceof Error ? e.message : e);
+      }
+    }
+    return null;
+  }
+
   private isCompactLocalModel(model: string): boolean {
     return /fast|270m|1b|tuned|e2b/i.test(model);
   }
@@ -760,12 +819,14 @@ export class ModelRouter {
     }
 
     // 4. Primary Chat Path: LIVE streaming from Ollama + fast backend ResponseValidator post-check
+    const systemInstruction = this.buildFastGroundedPrompt(
+      memCtx.facts,
+      ragResult,
+      requestedBudget
+    );
+    let rawText = '';
+    let usedModel = model;
     try {
-      const systemInstruction = this.buildFastGroundedPrompt(
-        memCtx.facts,
-        ragResult,
-        requestedBudget
-      );
       const maxTokens = this.isCompactLocalModel(model) ? 260 : 420;
       const streamed = input.onStreamChunk
         ? await this.ollama.streamResponse(
@@ -793,76 +854,92 @@ export class ModelRouter {
             numCtx: 2048,
             numPredict: maxTokens,
           });
-
-      const extractedRows = extractPlanRowsFromText(streamed.text);
-      const effectiveRows =
-        extractedRows.length >= 2
-          ? extractedRows
-          : requestedBudget !== undefined && requestedBudget > 0
-            ? buildBalancedFallbackRows(requestedBudget, input.prompt)
-            : [];
-      const decisionSignature = parseDecisionSignature(
-        streamed.text,
-        input.prompt,
-        requestedBudget
-      );
-      const draft: StructuredCampaignResponse = {
-        understanding: decisionSignature.situation,
-        facts: memCtx.facts.slice(0, 3).map((f) => `${f.key}: ${f.value}`),
-        assumptions: [
-          'Local forecast numbers are planning estimates, not guaranteed results.',
-        ],
-        analysis: `Verdict: ${decisionSignature.verdict} (${decisionSignature.spendScore}/100) — ${decisionSignature.regretRisk}`,
-        recommendation: streamed.text.trim(),
-        alternatives: [],
-        risks: [
-          decisionSignature.regretRisk,
-          `Kill switch: ${decisionSignature.killSwitch}`,
-        ],
-        confidence: {
-          level: ragResult?.found ? 'High' : requestedBudget !== undefined ? 'Medium' : 'Medium',
-          reason: ragResult?.found
-            ? 'Grounded in retrieved LocalRAG document chunks.'
-            : 'Generated locally with Spend It Right Decision Signature.',
-        },
-        sources: [],
-        planRows: effectiveRows,
-        decisionSignature,
-        requestedBudgetLakhs: requestedBudget,
-        suggestedFollowUps:
-          requestedBudget !== undefined
-            ? [
-                `Trim the budget by 30%`,
-                'Show key risks & assumptions',
-                'Compare two channel mixes',
-              ]
-            : ['Add a budget to build an allocation', 'Show key risks & assumptions'],
-      };
-
-      this.attachRagSources(draft, ragResult);
-      const validation = this.validator.validate(draft, {
-        requestedBudgetLakhs: requestedBudget,
-        allowedDocumentNames: allowedDocs,
-        ragFound: ragResult ? ragResult.found : undefined,
-      });
-
-      // Fix #2: Derive the displayed summary strictly from the backend-validated card
-      // so prose and charts/tables can never contradict each other.
-      validation.normalized.recommendation = this.buildCanonicalSummary(validation.normalized);
-
-      return this.finalizeSuccess(input.conversationId, validation.normalized, validation, {
-        model,
-        taskType,
-        startedAt,
-        fallbackChain,
-        rag: ragResult,
-        memoryFactsUsed: memCtx.facts.length,
-      });
+      rawText = streamed.text;
     } catch (err) {
-      const classified = classifyUpstreamError(err, 'ollama', model);
-      this.recordFailure(input.conversationId, model, taskType, startedAt, fallbackChain, classified.message, ragResult?.matches.length ?? 0, memCtx.facts.length);
-      throw classified;
+      // Automatic cloud fallback (e.g. Render.com 24/7 deploy) when local Ollama is unreachable
+      const fallback = !input.simulateOffline
+        ? await this.callGeminiFallback(systemInstruction, input.prompt, memCtx.messages, input.signal).catch(() => null)
+        : null;
+      if (fallback) {
+        rawText = fallback.text;
+        usedModel = fallback.model;
+        fallbackChain.push(fallback.model);
+        if (input.onStreamChunk) {
+          input.onStreamChunk({ delta: rawText, fullText: rawText });
+        }
+      } else {
+        const classified = classifyUpstreamError(err, 'ollama', model);
+        this.recordFailure(input.conversationId, model, taskType, startedAt, fallbackChain, classified.message, ragResult?.matches.length ?? 0, memCtx.facts.length);
+        throw classified;
+      }
     }
+
+    const extractedRows = extractPlanRowsFromText(rawText);
+    const effectiveRows =
+      extractedRows.length >= 2
+        ? extractedRows
+        : requestedBudget !== undefined && requestedBudget > 0
+          ? buildBalancedFallbackRows(requestedBudget, input.prompt)
+          : [];
+    const decisionSignature = parseDecisionSignature(
+      rawText,
+      input.prompt,
+      requestedBudget
+    );
+    const draft: StructuredCampaignResponse = {
+      understanding: decisionSignature.situation,
+      facts: memCtx.facts.slice(0, 3).map((f) => `${f.key}: ${f.value}`),
+      assumptions: [
+        'Forecast numbers are planning estimates, not guaranteed results.',
+      ],
+      analysis: `Verdict: ${decisionSignature.verdict} (${decisionSignature.spendScore}/100) — ${decisionSignature.regretRisk}`,
+      recommendation: rawText.trim(),
+      alternatives: [],
+      risks: [
+        decisionSignature.regretRisk,
+        `Kill switch: ${decisionSignature.killSwitch}`,
+      ],
+      confidence: {
+        level: ragResult?.found ? 'High' : requestedBudget !== undefined ? 'Medium' : 'Medium',
+        reason: ragResult?.found
+          ? 'Grounded in retrieved LocalRAG document chunks.'
+          : usedModel.startsWith('gemini-fallback:')
+            ? 'Generated via cloud fallback with Spend It Right Decision Signature.'
+            : 'Generated locally with Spend It Right Decision Signature.',
+      },
+      sources: [],
+      planRows: effectiveRows,
+      decisionSignature,
+      requestedBudgetLakhs: requestedBudget,
+      suggestedFollowUps:
+        requestedBudget !== undefined
+          ? [
+              `Trim the budget by 30%`,
+              'Show key risks & assumptions',
+              'Compare two channel mixes',
+            ]
+          : ['Add a budget to build an allocation', 'Show key risks & assumptions'],
+    };
+
+    this.attachRagSources(draft, ragResult);
+    const validation = this.validator.validate(draft, {
+      requestedBudgetLakhs: requestedBudget,
+      allowedDocumentNames: allowedDocs,
+      ragFound: ragResult ? ragResult.found : undefined,
+    });
+
+    // Fix #2: Derive the displayed summary strictly from the backend-validated card
+    // so prose and charts/tables can never contradict each other.
+    validation.normalized.recommendation = this.buildCanonicalSummary(validation.normalized);
+
+    return this.finalizeSuccess(input.conversationId, validation.normalized, validation, {
+      model: usedModel,
+      taskType,
+      startedAt,
+      fallbackChain,
+      rag: ragResult,
+      memoryFactsUsed: memCtx.facts.length,
+    });
   }
 
   private attachRagSources(target: StructuredCampaignResponse, ragResult: RAGSearchResult | null) {
